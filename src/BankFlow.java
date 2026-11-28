@@ -33,6 +33,16 @@ public class BankFlow {
 
             opcao = input.nextInt();
 
+            switch (opcao) {
+                case 1:
+                    System.out.printf("Seu saldo é de: R$ %.2f%n", saldoContaInicial);
+                    break;
+                case 4:
+                    System.out.println("Encerrando o programa...");
+                    break;
+                default:
+                    System.out.println("Opção inválida! Tente novamente.");
+            }
 
         }
     }
