@@ -24,7 +24,7 @@ public class BankFlow {
         int opcao = 0;
 
         while (opcao != 4) {
-            System.out.println("1- Consultar saldos");
+            System.out.println("1- Consultar saldo");
             System.out.println("2- Receber valor");
             System.out.println("3- Transferir valor");
             System.out.println("4- Sair");
@@ -37,13 +37,23 @@ public class BankFlow {
                 case 1:
                     System.out.printf("Seu saldo é de: R$ %.2f%n", saldoContaInicial);
                     break;
+                case 2:
+                    System.out.println("Informe o valor a receber:");
+                    double valorRecebido = input.nextDouble();
+
+                    if (valorRecebido > 0) {
+                        saldoContaInicial += valorRecebido;
+                        System.out.printf("Saldo atualizado: R$ %.2f%n", saldoContaInicial);
+                    } else {
+                        System.out.println("Valor inválido!");
+                    }
+                    break;
                 case 4:
                     System.out.println("Encerrando o programa...");
                     break;
                 default:
                     System.out.println("Opção inválida! Tente novamente.");
             }
-
         }
     }
 }
