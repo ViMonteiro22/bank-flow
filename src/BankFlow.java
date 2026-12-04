@@ -48,6 +48,19 @@ public class BankFlow {
                         System.out.println("Valor inválido!");
                     }
                     break;
+                case 3:
+                    System.out.println("Informe o valor que deseja transferir:");
+                    double valorTransferencia = input.nextDouble();
+
+                    if (valorTransferencia > 0 && valorTransferencia <= saldoContaInicial) {
+
+                        // Diminuir o valor transferido do saldo
+
+                        // Exibir o saldo atualizado
+
+                    }
+
+                    break;
                 case 4:
                     System.out.println("Encerrando o programa...");
                     break;
