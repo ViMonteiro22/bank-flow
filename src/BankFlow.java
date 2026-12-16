@@ -53,13 +53,13 @@ public class BankFlow {
                     double valorTransferencia = input.nextDouble();
 
                     if (valorTransferencia > 0 && valorTransferencia <= saldoContaInicial) {
-
-                        // Diminuir o valor transferido do saldo
-
-                        // Exibir o saldo atualizado
-
+                        saldoContaInicial -= valorTransferencia;
+                        System.out.printf("Saldo atualizado: R$ %.2f%n", saldoContaInicial);
+                    } else if (valorTransferencia > saldoContaInicial) {
+                        System.out.println("Saldo insuficiente!");
+                    } else {
+                        System.out.println("Valor inválido!");
                     }
-
                     break;
                 case 4:
                     System.out.println("Encerrando o programa...");
