@@ -32,7 +32,7 @@ public class BankFlow {
 
             switch (opcao) {
                 case 1:
-                    System.out.printf("Seu saldo é de: R$ %.2f%n", saldoAtual);
+                    consultarSaldo(saldoAtual);
                     break;
                 case 2:
                     System.out.println("Informe o valor a receber:");
@@ -72,5 +72,9 @@ public class BankFlow {
         System.out.println("2- Receber valor");
         System.out.println("3- Transferir valor");
         System.out.println("4- Sair");
+    }
+
+    public static void consultarSaldo(double saldo) {
+        System.out.printf("Seu saldo é de: R$ %.2f%n", saldo);
     }
 }
