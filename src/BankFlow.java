@@ -10,40 +10,37 @@ public class BankFlow {
 
         String nomeTitular = "Victoria Monteiro";
         String tipoConta = "Corrente";
-        double saldoContaInicial = 5000.00;
+        double saldoAtual = 5000.00;
 
         System.out.println("Nome: " + nomeTitular + "\n"
                 + "Tipo da conta: " + tipoConta);
-        System.out.printf("Saldo: R$ %.2f%n", saldoContaInicial);
+        System.out.printf("Saldo: R$ %.2f%n", saldoAtual);
         System.out.println("\n");
 
         // MENU DE OPÇÕES
 
-        System.out.println("MENU PRINCIPAL");
-
         int opcao = 0;
 
         while (opcao != 4) {
-            System.out.println("1- Consultar saldo");
-            System.out.println("2- Receber valor");
-            System.out.println("3- Transferir valor");
-            System.out.println("4- Sair");
+
+            System.out.println("MENU PRINCIPAL");
+
+            exibirMenu();
 
             System.out.println("Digite a opção desejada: ");
-
             opcao = input.nextInt();
 
             switch (opcao) {
                 case 1:
-                    System.out.printf("Seu saldo é de: R$ %.2f%n", saldoContaInicial);
+                    System.out.printf("Seu saldo é de: R$ %.2f%n", saldoAtual);
                     break;
                 case 2:
                     System.out.println("Informe o valor a receber:");
                     double valorRecebido = input.nextDouble();
 
                     if (valorRecebido > 0) {
-                        saldoContaInicial += valorRecebido;
-                        System.out.printf("Saldo atualizado: R$ %.2f%n", saldoContaInicial);
+                        saldoAtual += valorRecebido;
+                        System.out.printf("Saldo atualizado: R$ %.2f%n", saldoAtual);
                     } else {
                         System.out.println("Valor inválido!");
                     }
@@ -52,10 +49,10 @@ public class BankFlow {
                     System.out.println("Informe o valor que deseja transferir:");
                     double valorTransferencia = input.nextDouble();
 
-                    if (valorTransferencia > 0 && valorTransferencia <= saldoContaInicial) {
-                        saldoContaInicial -= valorTransferencia;
-                        System.out.printf("Saldo atualizado: R$ %.2f%n", saldoContaInicial);
-                    } else if (valorTransferencia > saldoContaInicial) {
+                    if (valorTransferencia > 0 && valorTransferencia <= saldoAtual) {
+                        saldoAtual -= valorTransferencia;
+                        System.out.printf("Saldo atualizado: R$ %.2f%n", saldoAtual);
+                    } else if (valorTransferencia > saldoAtual) {
                         System.out.println("Saldo insuficiente!");
                     } else {
                         System.out.println("Valor inválido!");
@@ -68,5 +65,12 @@ public class BankFlow {
                     System.out.println("Opção inválida! Tente novamente.");
             }
         }
+    }
+
+    public static void exibirMenu() {
+        System.out.println("1- Consultar saldo");
+        System.out.println("2- Receber valor");
+        System.out.println("3- Transferir valor");
+        System.out.println("4- Sair");
     }
 }
